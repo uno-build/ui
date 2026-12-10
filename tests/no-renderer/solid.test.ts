@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { transform } from '@dom-expressions/compiler'
+import { transform } from '@solidjs/compiler'
 import { transformSync } from 'esbuild'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

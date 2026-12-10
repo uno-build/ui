@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import ts from 'typescript'
-import { transform as transformSolid } from '@dom-expressions/compiler'
+import { transform as transformSolid } from '@solidjs/compiler'
 import { build, transform } from 'esbuild'
 import typegpu from 'unplugin-typegpu/esbuild'
 
