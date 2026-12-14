@@ -85,7 +85,6 @@ import { mat4 } from 'wgpu-matrix'
 view.update(frame.dt)
 plane.setTransform(mat4.rotationY(Math.sin(frame.time / 2) * 0.8))
 
-ui.update()
 ui.draw({ submit: false, command_encoder: root.unwrap(frame.encoder) })
 
 scene_targets.fit()

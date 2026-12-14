@@ -50,6 +50,7 @@ const hosted = web.host(createScene, { canvas: document.querySelector('canvas'),
 - `ResourcesWebGPU` receives the `context` and `format` of the surface, so it uses the canvas as TypeGPU Kit configured it instead of configuring it again. Its `canvas` receives the pointer events of the UI.
 - `passes.create(root, surface)` draws straight to the canvas. `surface.view(frame)` is the canvas texture of the current frame, which the UI draws into as well.
 - The surface keeps the canvas size matched to its layout. Its `width` and `height` are in physical pixels, so divide them by `pixelRatio` for the UI viewport.
+- The surface has no resize event, so `frame` passes its size to the UI every frame. `setViewport()` and `setDevicePixelRatio()` only queue a change when the value differs, and `update()` returns right away when nothing is queued, so it only does work after a resize. Other changes still call `update()` where they happen, not in `frame`.
 - `alphaMode: 'premultiplied'` keeps transparent pixels see-through, as when `ResourcesWebGPU` configures the canvas. TypeGPU Kit defaults to `'opaque'`, which shows them black.
 - `hosted.destroy()` calls the scene's `destroy`, then releases the surface and the root. Call it on `pagehide`.
 

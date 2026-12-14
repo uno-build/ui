@@ -74,7 +74,6 @@ app.on('update', () => {
   plane.setLocalEulerAngles(0, (Math.sin(performance.now() / 2000) * 0.8 * 180) / Math.PI, 0)
 })
 app.on('prerender', () => {
-  ui.update()
   ui.draw({
     submit: false,
     command_encoder: graphics_device.getCommandEncoder(),

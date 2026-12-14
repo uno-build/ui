@@ -13,7 +13,7 @@ Install with `npm install @uno.build/ui`. It requires WebGPU (`navigator.gpu`). 
 
 - `ResourcesWebGPU` owns the GPU device, the canvas context, and the image and font atlases. Several UIs can share one instance.
 - A `UI` owns a tree of nodes rooted at `ui.root`, which fills the viewport. `ui.create()` makes a detached node and `parent.add(node)` attaches it. Every node is a flexbox box with styles, listeners, and children, or a text leaf after `node.text()`.
-- Changes are queued. `ui.update()` applies them (styles, Yoga layout, GPU buffers) and `ui.draw()` renders the current state. `draw()` never applies pending changes, so call `update()` after imperative changes. The React, Vue, and Solid adapters call `update()` after each commit, but you still run the loop that calls `draw()`.
+- Changes are queued. `ui.update()` applies them (styles, Yoga layout, GPU buffers) and `ui.draw()` renders the current state. `draw()` never applies pending changes, so call `update()` right after the code that changes something (event handlers, resize, animation code), not on every frame. The render loop only calls `draw()`. The React, Vue, and Solid adapters call `update()` after each commit, so props and state changes need no call; you still run the loop that calls `draw()`.
 
 ```js
 import ResourcesWebGPU from '@uno.build/ui/ResourcesWebGPU'
@@ -174,7 +174,6 @@ ui.setCamera(camera) // enables pointer picking
 scene.add(plane)
 
 requestAnimationFrame(function render() {
-  ui.update()
   ui.draw() // renders into the plane's texture, before the scene
   renderer.render(scene, camera)
   requestAnimationFrame(render)
