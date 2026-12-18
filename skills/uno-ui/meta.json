@@ -3,5 +3,19 @@
   "description": "",
   "root": true,
   "icon": "PanelsTopLeft",
-  "pages": ["index", "examples", "getting-started", "components", "engines", "api", "advanced", "..."]
+  "pages": [
+    "index",
+    "examples",
+    "---Getting Started---",
+    "...getting-started",
+    "---Components---",
+    "...components",
+    "---Engines---",
+    "...engines",
+    "---API Reference---",
+    "...api",
+    "---Advanced---",
+    "...advanced",
+    "..."
+  ]
 }
