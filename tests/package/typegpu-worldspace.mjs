@@ -80,6 +80,7 @@ assert.equal(boxed_hits.length, 1)
 assert.ok(Math.abs(boxed_hits[0][0] - 50) < 0.001 && Math.abs(boxed_hits[0][1] - 25) < 0.001)
 
 const screen = targets.create(root, size, { color: { format: 'rgba16float' }, depth: { format: 'depth24plus' } })
+screen.fit()
 const scene = passes.create(root, { color: screen.color, depth: screen.depth, camera: flat })
 const panel = scene.add(plane.drawing)
 const loop = frames.create(root, (frame) => {
