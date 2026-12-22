@@ -278,7 +278,7 @@ declare const babylon_lite_camera: BABYLON_LITE.Camera
 declare const playcanvas_camera: PLAYCANVAS.Entity
 declare const pixi3d_view: PIXI_3D.View3D
 declare const typegpu_camera: TYPEGPU_CAMERAS.OrbitCamera
-declare const typegpu_scene: TYPEGPU_PASSES.Description<{ color: typeof TYPEGPU_PASSES.color }>
+declare const typegpu_scene: TYPEGPU_PASSES.Description<{ color: TYPEGPU_PASSES.Screen }>
 
 UI.create({ resources }).then(({ ui }) => {
     ui satisfies UI

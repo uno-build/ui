@@ -27,8 +27,9 @@ type HostInstance = {
     listeners: Map<string, (event: any) => void>
 }
 type HostConfig = createReconciler.HostConfig<
-    string, HostProps, Container, HostInstance, never, never, never, never,
-    NodeHandle, object, never, ReturnType<typeof setTimeout>, -1, null
+    string, HostProps, Container, HostInstance, never, never, never, never, never,
+    NodeHandle, object, never, ReturnType<typeof setTimeout>, -1, null,
+    void, never, never, never, never
 >
 
 const HOST_CONTEXT = {}
@@ -46,6 +47,10 @@ const HOST_CONFIG: HostConfig = {
     supportsHydration: false,
     supportsMicrotasks: true,
     isPrimaryRenderer: false,
+    rendererVersion: '',
+    rendererPackageName: '@uno.build/ui',
+    extraDevToolsConfig: null,
+    bindToConsole: () => () => {},
     getRootHostContext: () => HOST_CONTEXT,
     getChildHostContext: () => HOST_CONTEXT,
     getPublicInstance: (instance) => instance.public_instance!,
@@ -105,10 +110,14 @@ const HOST_CONFIG: HostConfig = {
     shouldAttemptEagerTransition: () => false,
     trackSchedulerEvent() {},
     maySuspendCommit: () => false,
+    maySuspendCommitOnUpdate: () => false,
+    maySuspendCommitInSyncRender: () => false,
     preloadInstance: () => true,
     startSuspendingCommit() {},
     suspendInstance() {},
+    suspendOnActiveViewTransition() {},
     waitForCommitToBeReady: () => null,
+    getSuspendedCommitReason: () => null,
     NotPendingTransition: null,
     HostTransitionContext: createContext(null) as unknown as createReconciler.ReactContext<null>,
     resetFormInstance() {},
@@ -121,10 +130,7 @@ const HOST_CONFIG: HostConfig = {
     getInstanceFromScope: () => null,
 }
 
-const renderer = createReconciler(HOST_CONFIG)
-// The types declare these callbacks on the factory, but React exports them on the renderer.
-const reconciler = renderer as typeof renderer & Pick<typeof createReconciler,
-    'defaultOnUncaughtError' | 'defaultOnCaughtError' | 'defaultOnRecoverableError'>
+const reconciler = createReconciler(HOST_CONFIG)
 
 export function registerRootComponent<P extends Record<string, any>>(RootComponent: ComponentType<P>, { ui }: { ui: UI }) {
     const event_types = new Map<string, DefinedEvent['types'][number]>()
@@ -139,6 +145,7 @@ export function registerRootComponent<P extends Record<string, any>>(RootCompone
         reconciler.defaultOnCaughtError,
         reconciler.defaultOnRecoverableError,
         () => {},
+        null,
     )
     return {
         mount(props: P) {
