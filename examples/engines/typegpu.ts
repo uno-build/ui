@@ -44,7 +44,7 @@ export async function createScene(
         pitch: 0,
         fov: 2 * Math.atan(1 / 1.4),
     })
-    const scene = passes.create(root, surface).pipe(camera.inject())
+    const scene = passes.create(root, { color: surface, camera })
 
     const time = root.createUniform(d.f32)
     const Vertex = d.struct({ position: d.vec4f, color: d.vec3f })

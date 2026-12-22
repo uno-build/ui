@@ -111,14 +111,17 @@ export async function createScene(
         depth: { format: 'depth24plus', samples: 4 },
         resolved: { format: SCENE_FORMAT, sampled: true },
     })
-    const scene = passes.create(root, screen, { color: passes.color, depth: passes.depth }, {
-        clear: [...srgbToLinear(hexToRgb(0x111827)), 1],
-        resolve: { color: 'resolved' },
-    }).pipe(camera.inject())
+    const scene = passes.create(root, {
+        color: screen.color,
+        depth: screen.depth,
+        resolve: screen.resolved,
+        clearColor: [...srgbToLinear(hexToRgb(0x111827)), 1],
+        camera,
+    })
     const floor = scene.add(createFloorGrid(root))
     const drawn_panels = panels.map(({ plane, drawing }) => ({ plane, drawn: scene.add(drawing) }))
     const output = finish.create(root, {
-        source: () => screen.textures.resolved,
+        source: screen.resolved,
         format,
         tone: null,
         settings: { vignette: 0, dither: 0 },

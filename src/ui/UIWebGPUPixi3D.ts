@@ -158,6 +158,7 @@ export default class UIWebGPUPixi3D extends UIWorldSpace<
 
             intersection = {
                 target: node,
+                node,
                 point,
                 localPoint: hit.point.clone(),
                 distance,
